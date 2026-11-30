@@ -1,0 +1,38 @@
+<link rel="stylesheet" href="/plugins/addon/six_recommend/template/assets/referral.css">
+<section class="referral-program" data-referral="admin" aria-labelledby="referral-title">
+  <h1 id="referral-title">推介计划</h1>
+  <p role="status" data-status>正在加载…</p>
+  <div data-editor hidden>
+    <form data-confirmation>
+      <h2>确认期</h2>
+      <label>确认天数 <input name="freeze_days" type="number" min="30" max="365" required></label>
+      <button type="submit">保存确认期</button>
+    </form>
+    <form data-rule>
+      <h2>商品返佣规则</h2>
+      <label>商品 ID <input name="product_id" type="number" min="1" required></label>
+      <label>新购返佣比例 (%) <input name="ratio" type="number" min="0" max="100" required></label>
+      <label>新购最低付款金额 <input name="amount" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required></label>
+      <label>续费返佣比例 (%) <input name="renew_ratio" type="number" min="0" max="100" required></label>
+      <label>续费最低付款金额 <input name="renew_amount" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required></label>
+      <button type="submit">保存商品规则</button>
+    </form>
+  </div>
+  <h2>现行商品规则</h2>
+  <div class="referral-table"><table>
+    <thead><tr><th>商品 ID</th><th>新购比例 (%)</th><th>新购最低金额</th><th>续费比例 (%)</th><th>续费最低金额</th><th>操作</th></tr></thead>
+    <tbody data-rules></tbody>
+  </table></div>
+  <h2>佣金记录</h2>
+  <div class="referral-table"><table>
+    <thead><tr><th>订单</th><th>客户</th><th>推广者</th><th>商品</th><th>实付</th><th>佣金</th><th>退款</th><th>状态</th></tr></thead>
+    <tbody data-rewards></tbody>
+  </table></div>
+  <div class="referral-pagination"><button type="button" data-prev>上一页</button><span data-page></span><button type="button" data-next>下一页</button></div>
+  <h2>最近待核对或重试</h2>
+  <div class="referral-table"><table>
+    <thead><tr><th>订单</th><th>状态</th><th>原因</th></tr></thead>
+    <tbody data-holds></tbody>
+  </table></div>
+</section>
+<script src="/plugins/addon/six_recommend/template/assets/referral.js"></script>

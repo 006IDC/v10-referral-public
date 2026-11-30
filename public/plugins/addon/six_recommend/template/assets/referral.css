@@ -1,0 +1,25 @@
+.referral-program {
+  color: inherit;
+  max-width: 72rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.referral-program [hidden] { display: none !important; }
+.referral-program h1 { font-size: 1.65rem; }
+.referral-program h2 { font-size: 1.18rem; margin: 1.5rem 0 .6rem; }
+.referral-program form { margin: 1rem 0; }
+.referral-program label { display: inline-flex; align-items: start; flex-direction: column; margin: .4rem .6rem .4rem 0; }
+.referral-program input, .referral-program button {
+  border: 1px solid #939fac;
+  border-radius: .25rem;
+  padding: .45rem .65rem;
+  font: inherit;
+}
+.referral-program input { max-width: 100%; min-width: 4rem; }
+.referral-program [data-link] { width: min(30rem, 78vw); }
+.referral-program button { background: #f5f8fc; color: #172433; cursor: pointer; }
+.referral-program button:disabled { cursor: default; opacity: .55; }
+.referral-table { overflow-x: auto; }
+.referral-table table { border-collapse: collapse; min-width: 100%; }
+.referral-table th, .referral-table td { padding: .55rem .75rem; text-align: start; border-bottom: 1px solid #939fac; white-space: nowrap; }
+.referral-pagination, .referral-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin: 1rem 0; }
+.referral-summary dd { font-size: 1.24rem; margin: 0; }

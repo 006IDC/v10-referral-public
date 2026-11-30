@@ -1,0 +1,27 @@
+<link rel="stylesheet" href="/plugins/addon/six_recommend/template/assets/referral.css">
+<section class="referral-program" data-referral="customer" aria-labelledby="referral-title">
+  <h1 id="referral-title">推介计划</h1>
+  <p role="status" data-status>正在加载…</p>
+  <button type="button" data-join hidden>加入推介计划</button>
+  <div data-account hidden>
+    <label>我的邀请链接 <input readonly data-link></label>
+    <button type="button" data-copy>复制链接</button>
+    <dl class="referral-summary">
+      <div><dt>已绑定邀请</dt><dd data-invites></dd></div>
+      <div><dt>待确认佣金</dt><dd data-pending></dd></div>
+      <div><dt>可转入余额</dt><dd data-available></dd></div>
+    </dl>
+    <form data-transfer>
+      <label>转入金额 <input name="amount" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required></label>
+      <button type="submit">将佣金转入账户余额</button>
+      <p>如站点提供余额提现，请从 V10 的财务入口申请。</p>
+    </form>
+    <h2>佣金记录</h2>
+    <div class="referral-table"><table>
+      <thead><tr><th>订单</th><th>商品</th><th>实付</th><th>佣金</th><th>退款</th><th>状态</th></tr></thead>
+      <tbody data-rewards></tbody>
+    </table></div>
+    <div class="referral-pagination"><button type="button" data-prev>上一页</button><span data-page></span><button type="button" data-next>下一页</button></div>
+  </div>
+</section>
+<script src="/plugins/addon/six_recommend/template/assets/referral.js"></script>
