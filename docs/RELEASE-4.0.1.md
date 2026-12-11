@@ -10,4 +10,6 @@
 
 使用条件：仅验证指定原包配套退款4.2.5、续费4.2.2及其事实范围，保留明确的私表兼容依赖。缺证金额仍不发放；卸载删除未来规则后不建影子规则续发。客户入口为原生导航recommend.htm。
 
-下载 `six_recommend-4.0.1.zip` 并核本目录校验文件。源码提交 `ffe93a3d1b8a236182b471a3796c2b505f3d644f`；安装包SHA256 `5f8c0c1d25e3dc1be942ec1c2284af4082ae0dbd7ecaedf544f62f88a881a2f6`。不要把GitHub自动源码压缩包当作插件安装包。
+下载 `six_recommend-4.0.1.zip` 并核本目录校验文件。本地已验候选来源提交（未作为公开 tag 提交）`ffe93a3d1b8a236182b471a3796c2b505f3d644f`；安装包SHA256 `5f8c0c1d25e3dc1be942ec1c2284af4082ae0dbd7ecaedf544f62f88a881a2f6`。不要把GitHub自动源码压缩包当作插件安装包。
+
+公开源码以本版本 tag 实际指向的提交为准，见对应 GitHub Release 正文中的公开源码链接。
