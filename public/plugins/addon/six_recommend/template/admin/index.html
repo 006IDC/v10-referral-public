@@ -17,6 +17,15 @@
       <label>续费最低付款金额 <input name="renew_amount" inputmode="decimal" pattern="[0-9]+(\.[0-9]{1,2})?" required></label>
       <button type="submit">保存商品规则</button>
     </form>
+    <form data-supplement>
+      <h2>原时返佣快照补证</h2>
+      <p>仅用于下方“缺少原生付款证据”或“缺少原时快照”的待核订单。先从付款时备份或日志取得完整返佣快照及推广归属、商品规则依据；当前配置不可代替原时资料。原生付款、履约、退款和金额不一致时仍待核。</p>
+      <label>原生订单 ID <input name="order_id" type="number" min="1" required></label>
+      <label>原时返佣快照 JSON <textarea name="snapshot" rows="8" required></textarea></label>
+      <label>原始凭据编号或路径 <input name="evidence_ref" minlength="10" maxlength="200" required></label>
+      <label>核对说明 <textarea name="note" rows="2" minlength="10" maxlength="500" required></textarea></label>
+      <button type="submit">核对并补证</button>
+    </form>
   </div>
   <h2>现行商品规则</h2>
   <div class="referral-table"><table>
@@ -30,6 +39,7 @@
   </table></div>
   <div class="referral-pagination"><button type="button" data-prev>上一页</button><span data-page></span><button type="button" data-next>下一页</button></div>
   <h2>最近待核对或重试</h2>
+  <p>缺付款证据：核查原生交易行及余额流水。缺原时快照：从付款时备份或日志取得原始返佣资料；没有原始资料时维持待核，不按当前比例补佣。</p>
   <div class="referral-table"><table>
     <thead><tr><th>订单</th><th>状态</th><th>原因</th></tr></thead>
     <tbody data-holds></tbody>

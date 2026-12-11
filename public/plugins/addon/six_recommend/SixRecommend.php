@@ -8,7 +8,7 @@ class SixRecommend extends \app\common\lib\Plugin
 {
     public $info = [
         'name'=>'SixRecommend', 'title'=>'V10 推介计划插件', 'description'=>'邀请、商品返佣与原生退款核对',
-        'author'=>'006IDC', 'version'=>'4.0.0',
+        'author'=>'006IDC', 'version'=>'4.0.1',
     ];
 
     public function install()

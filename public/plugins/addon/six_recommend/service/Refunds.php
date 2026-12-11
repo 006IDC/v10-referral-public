@@ -10,6 +10,12 @@ final class Refunds
     private const ITEM = 'addon_six_recommend_public_item';
     private const PROMOTER = 'addon_six_recommend_public_promoter';
 
+    public static function addonEnabled(): bool
+    {
+        return (bool) Db::name('plugin')->where('module','addon')->where('name','IdcsmartRefund')
+            ->where('status',1)->count();
+    }
+
     public static function sync($batch = 100)
     {
         $batch = max(1,min(500,(int)$batch));
@@ -233,7 +239,7 @@ final class Refunds
     private static function nativeAmount(array $record)
     {
         $split = Money::cents($record['refund_credit'])+Money::cents($record['refund_gateway']);
-        return $split > 0 ? $split : Money::cents($record['amount']);
+        return $split > 0 && $split === Money::cents($record['amount']) ? $split : null;
     }
 
     private static function pending($status)

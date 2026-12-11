@@ -71,7 +71,8 @@ final class OrderAllocation
             if(($r['status']??'')!=='Refunded')return null;
             if((int)$r['client_id']!==(int)$clientId)return null;
             $split=Money::cents($r['refund_credit']??'0')+Money::cents($r['refund_gateway']??'0');
-            $amount=$split>0?$split:Money::cents($r['amount']);$weights=[];
+            if($split<=0 || $split!==Money::cents($r['amount']))return null;
+            $amount=$split;$weights=[];
             foreach($remaining as $id=>$n){if((int)$r['host_id']>0 && (int)$r['host_id']!==(int)$meta[$id]['host_id'])continue;$weights[$id]=$n;}
             $share=self::split($amount,$weights);if($share===null)return null;
             foreach($share as $id=>$n){$out[$id]+=$n;$remaining[$id]-=$n;}
