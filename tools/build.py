@@ -37,7 +37,7 @@ def main():
         raise SystemExit('Missing committed plugin payload')
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
-    archive = output/'six_recommend-4.0.0.zip'
+    archive = output/'six_recommend-4.0.1.zip'
     with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=9) as package:
         for name, data in sorted(entries):
             info = zipfile.ZipInfo(name, (2026, 1, 1, 0, 0, 0))

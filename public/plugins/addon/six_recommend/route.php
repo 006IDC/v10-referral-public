@@ -23,6 +23,7 @@ Route::group(DIR_ADMIN.'/v1',static function () use ($register) {
     $register('get','referral-program','admin',AdminController::class,'overview');
     $register('post','referral-program/rule','admin',AdminController::class,'saveRule');
     $register('post','referral-program/confirmation','admin',AdminController::class,'saveConfirmation');
+    $register('post','referral-program/supplement','admin',AdminController::class,'supplement');
 })->middleware([ParamFilter::class,CheckAdmin::class]);
 
 return 1;

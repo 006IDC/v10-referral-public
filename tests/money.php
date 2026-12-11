@@ -1,9 +1,9 @@
 <?php
 
-use addon\six_recommend\service\{Money,OrderAllocation,Installments};
+use addon\six_recommend\service\{Money,OrderAllocation,Installments,Refunds};
 
 $services = dirname(__DIR__).'/public/plugins/addon/six_recommend/service';
-foreach (['Money','OrderAllocation','Installments'] as $class) {
+foreach (['Money','OrderAllocation','Installments','Refunds'] as $class) {
     require $services.'/'.$class.'.php';
 }
 function same($actual,$expected,string $label): void
@@ -26,8 +26,16 @@ $items = [
     ['id'=>4,'product_id'=>0,'host_id'=>0,'type'=>'promo_code','amount'=>'-13.00'],
 ];
 same(OrderAllocation::net($items),[1=>7200,2=>4500],'product-scoped and order-level native adjustment');
-$refund = ['id'=>1,'client_id'=>1,'host_id'=>21,'status'=>'Refunded','refund_type'=>'order','amount'=>'20.00'];
+$refund = ['id'=>1,'client_id'=>1,'host_id'=>21,'status'=>'Refunded','refund_type'=>'order',
+    'amount'=>'20.00','refund_credit'=>'20.00','refund_gateway'=>'0.00'];
 same(OrderAllocation::refunds($items,[$refund],1),[1=>2000,2=>0],'refund stays with the native service');
+same(OrderAllocation::refunds($items,[array_replace($refund,['refund_credit'=>'0.00'])],1),null,
+    'completed refund without native payout channels stays held');
+$nativeAmount = new ReflectionMethod(Refunds::class,'nativeAmount');
+if (PHP_VERSION_ID < 80100) $nativeAmount->setAccessible(true);
+same($nativeAmount->invoke(null,$refund),2000,'product refund uses native completed channel amount');
+same($nativeAmount->invoke(null,array_replace($refund,['refund_credit'=>'0.00'])),null,
+    'product refund without native payout channels stays held');
 same(OrderAllocation::refunds($items,[$refund,$refund],1),null,'duplicate refund facts are held');
 same(OrderAllocation::refunds($items,[array_replace($refund,['status'=>'Refunding'])],1),null,'pending refund is held');
 same(OrderAllocation::refunds($items,[array_replace($refund,['status'=>'Reject'])],1),[1=>0,2=>0],'rejected refund does not reverse commission');

@@ -5,6 +5,7 @@
   };
   const reasons = {
     official_payment_evidence_missing: '缺少原生付款证据',
+    historical_snapshot_missing: '缺少原时返佣快照',
     payment_refund_pending: '订单退款待核对',
     native_commit_confirmation_pending: '付款提交待核对',
     accounting_write_failed: '佣金入账待重试',
@@ -126,6 +127,7 @@
     if (admin) {
       submit('confirmation', (values) => api('/confirmation', values));
       submit('rule', (values) => api('/rule', values));
+      submit('supplement', (values) => api('/supplement', values));
     } else {
       select('join').addEventListener('click', (event) => {
         const button = event.currentTarget;

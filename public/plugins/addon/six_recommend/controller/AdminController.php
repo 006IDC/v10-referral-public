@@ -1,7 +1,7 @@
 <?php
 namespace addon\six_recommend\controller;
 
-use addon\six_recommend\service\{Money,Personal,Schema};
+use addon\six_recommend\service\{Accounting,Money,Personal,Schema};
 use app\admin\model\AuthRuleModel;
 use think\facade\Db;
 
@@ -62,6 +62,21 @@ class AdminController extends \app\event\controller\PluginAdminBaseController
         });
     }
 
+    public function supplement()
+    {
+        return $this->withAdmin('saveRule',static function () {
+            $orderId=self::integer(request()->param('order_id'),1,2147483647);
+            $snapshot=request()->param('snapshot');
+            $reference=request()->param('evidence_ref');
+            $note=request()->param('note');
+            if (!is_string($snapshot) || !is_string($reference) || !is_string($note)) {
+                throw new \InvalidArgumentException('补证内容格式无效');
+            }
+            return ['order_id'=>$orderId,'recorded'=>Accounting::supplement((int)get_admin_id(),$orderId,
+                $snapshot,trim($reference),trim($note))];
+        });
+    }
+
     private static function integer($value,int $min,int $max): int
     {
         if ((!is_int($value) && !is_string($value)) || !preg_match('/^[0-9]{1,10}$/D',(string)$value)
@@ -87,7 +102,7 @@ class AdminController extends \app\event\controller\PluginAdminBaseController
         }
         try {
             return json(['status'=>200,'data'=>$callback()]);
-        } catch (\InvalidArgumentException $error) {
+        } catch (\InvalidArgumentException | \DomainException $error) {
             return json(['status'=>400,'msg'=>$error->getMessage()]);
         } catch (\Throwable $error) {
             error_log('[SixRecommend] Admin action failed: '.get_class($error));

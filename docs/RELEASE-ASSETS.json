@@ -1,0 +1,8 @@
+{
+  "version": "v4.0.1",
+  "installer": "six_recommend-4.0.1.zip",
+  "sha256": "5f8c0c1d25e3dc1be942ec1c2284af4082ae0dbd7ecaedf544f62f88a881a2f6",
+  "prerelease": true,
+  "runtime_members": 25,
+  "install_directory": "public/plugins/addon/six_recommend"
+}

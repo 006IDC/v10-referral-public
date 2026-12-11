@@ -317,6 +317,8 @@ final class Installments
                     $promoter=Db::name(self::PROMOTER)->where('id',$candidate['promoter_id'])->lock(true)->find();
                     $reward=Db::name(self::REWARD)->where('id',$id)->lock(true)->find();
                     if (!$reward || !$promoter || !self::enabledReward($reward) || $reward['status']!=='Pending' || (int)$reward['frozen']!==0) { return; }
+                    $policy=json_decode((string)$reward['rule_snapshot'],true);
+                    if (($policy['settlement']??'')==='daily' && !Refunds::addonEnabled()) { return; }
                     // Native refunds must reconcile successfully before ANY new release.
                     if (!Refunds::refreshReward($id)) { return; }
                     $promoter=Db::name(self::PROMOTER)->where('id',$candidate['promoter_id'])->lock(true)->find();
